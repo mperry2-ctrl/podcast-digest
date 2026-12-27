@@ -2,7 +2,11 @@
 
 For Claude: you are helping someone set this up for themselves. Give them **one step at a time**, in plain words, and
 wait for them to say it worked before moving on. They do not need to write code or install anything. If a screen looks
-different from this guide, ask what they see. Never ask them to paste a password or key into the chat.
+different from this guide, ask what they see and help them find the nearest match. Never ask them to paste a password or
+key into the chat. When a step has a block to paste, show the whole block so they can copy it from the chat.
+
+Keep a running list of anything that went wrong, was confusing or did not match this guide: the step, what they saw, and what
+fixed it. If they ask for a summary of the issues, give them that list in a form they can copy.
 
 What they will have: every morning their own Claude listens to four business podcasts and makes a short, colourful page of
 what was said about stocks. It runs in Claude's cloud, so their computer can be off.
@@ -54,8 +58,24 @@ python3 -c "from faster_whisper import download_model; download_model('small.en'
 Leave environment variables empty. Save the environment, then save the task.
 
 ## Step 4. Try it
-Press **Run now** and open the run to watch. It can take up to about an hour. It should finish with a link to the digest.
-On a day with no new episodes it says so. If it reports a blocked site, add that site to Allowed domains and run it again.
+Test on a day that is sure to have episodes, because weekends and holidays may have none:
+1. Open https://claude.ai/code and start a new session with the repository `mperry2-ctrl/podcast-digest` and the `Podcast digest`
+   environment.
+2. Send: `Read DAILY.md in this repository and follow it exactly, but make the digest for 2026-12-18.`
+
+It can take up to about an hour, and they can close the page while it works. It should finish with a link to the digest,
+covering four episodes. After that the scheduled task does the same thing every morning by itself. On a day with no new
+episodes it just says so.
+
+## If something goes wrong
+- **The project is not in the repository list:** GitHub is not connected yet, so go back to Step 1. If the list only shows their
+  own projects, try pasting `https://github.com/mperry2-ctrl/podcast-digest`. If that fails too, press **Fork** on the project's
+  GitHub page and choose the fork.
+- **A site is blocked (403 or a name-lookup error):** add that site to Allowed domains, save, and start a new session.
+- **Whisper is missing or will not install:** check that the setup script was pasted in full and that "Allow package managers" is on.
+- **It stops part-way:** reply `Carry on from where you stopped, following DAILY.md.` Finished work is kept within a session.
+- **No page appears:** the text of the digest should be in the final reply. Ask Claude there to publish `data/digest.html`.
+- **Anything else:** copy the error into this chat.
 
 ## Optional: also get it by email
 The digest is always in the run on claude.ai/code, so this can wait.
