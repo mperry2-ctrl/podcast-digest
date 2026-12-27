@@ -25,8 +25,8 @@ They may not be technical. Make the change yourself, explain it in plain words, 
 
 ## Things that also need a change outside this project
 Tell the owner exactly what to do for these, because you cannot change them from here:
-- **A new show:** find its public RSS feed and add it to `config.json`. Its feed and audio sites, including every redirect, must be in the
-  cloud environment's Allowed domains.
+- **A new show:** find its public RSS feed and add it to `config.json`. With Full network access nothing else is
+  needed. With Limited, its feed and audio sites, including every redirect, must be added to the environment's Allowed domains.
 - **A new time:** `run_hour` is when each digest's 24 hours end. The task's own schedule must be set to a few minutes after it.
 - **A new Whisper model:** its name must also change in the environment's setup script.
 

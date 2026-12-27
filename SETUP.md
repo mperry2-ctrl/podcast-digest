@@ -55,27 +55,14 @@ USERNAME/podcast-digest
 **3f. Cloud environment.** Open the environment picker and add a new one. In the window that opens, fill in:
 
 1. **Name:** `Podcast digest`
-2. **Network access:** choose **Limited**, and leave **Allow package managers** ticked.
-3. **Allowed domains:** paste all of this:
-
-```
-*.megaphone.fm
-*.acast.com
-*.podtrac.com
-pdst.fm
-pscrb.fm
-*.pscrb.fm
-mgln.ai
-pdrl.fm
-*.swap.fm
-www.nasdaqtrader.com
-huggingface.co
-*.huggingface.co
-*.hf.co
-```
-
-4. **Environment variables:** leave empty.
-5. **Setup script:** paste both lines:
+2. **Network access:** choose **Full**. (For Claude: explain the choice in a sentence or two, and recommend Full.)
+   - **Full (recommended):** the job can open any website, so adding podcasts later just works. The downside is that if something ever
+     tricked or broke the job, nothing would limit which sites it could contact. The risk is low here: it has no access to their computer,
+     email or other accounts, and the helpers that read the podcasts can only read and write files.
+   - **Limited:** the job can only reach sites on a list. It is safer, but a new podcast may not work until its sites are added. If they
+     prefer this, use the list under "Limited network access" near the end of this guide.
+3. **Environment variables:** leave empty.
+4. **Setup script:** paste both lines:
 
 ```
 pip install --break-system-packages faster-whisper==1.2.1 ctranslate2==4.9.5 miniaudio==1.73 || true
@@ -100,11 +87,32 @@ episodes it just says so.
 
 ## If something goes wrong
 - **The project is not in the repository list:** GitHub is not connected, or Claude was not given access to the copy. Go back to Step 2.
-- **A site is blocked (403 or a name-lookup error):** add that site to Allowed domains, save, and start a new session.
-- **Whisper is missing or will not install:** check that the setup script was pasted in full and that "Allow package managers" is on.
+- **A site is blocked (403 or a name-lookup error):** switch the environment to Full network access, or add
+  that site to Allowed domains. Save, and start a new session.
+- **Whisper is missing or will not install:** check that the setup script was pasted in full. With Limited access, also check that
+  "Allow package managers" is ticked.
 - **It stops part-way:** reply `Carry on from where you stopped, following DAILY.md.` Finished work is kept within a session.
 - **No page appears:** the text of the digest should be in the final reply. Ask Claude there to publish `data/digest.html`.
 - **Anything else:** copy the error into this chat.
+
+## Limited network access
+Only for people who chose Limited in step 3f. Leave **Allow package managers** ticked, and paste this under **Allowed domains**:
+
+```
+*.megaphone.fm
+*.acast.com
+*.podtrac.com
+pdst.fm
+pscrb.fm
+*.pscrb.fm
+mgln.ai
+pdrl.fm
+*.swap.fm
+www.nasdaqtrader.com
+huggingface.co
+*.huggingface.co
+*.hf.co
+```
 
 ## Optional: also get it by email
 The digest is always in the run on claude.ai/code, so this can wait.
