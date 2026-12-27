@@ -1,0 +1,12 @@
+{
+  "timezone": "America/Chicago",
+  "run_hour": 7,
+  "whisper_model": "small.en",
+  "shows": {
+    "profg": {"name": "Prof G Pod", "feed": "https://feeds.megaphone.fm/WWO6655869236", "color": "#6d28d9"},
+    "markets": {"name": "Prof G Markets", "feed": "https://feeds.megaphone.fm/profgmarkets", "color": "#0f766e"},
+    "tboy": {"name": "The Best One Yet", "feed": "https://feeds.acast.com/public/shows/69545da8cb029db7575279fc", "color": "#c2410c"},
+    "brew": {"name": "Morning Brew Daily", "feed": "https://feeds.megaphone.fm/MOBI8777994188", "color": "#1d4ed8"}
+  },
+  "email": {"method": "none", "to": "", "from": "Podcast digest <onboarding@resend.dev>"}
+}
