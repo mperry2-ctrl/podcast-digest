@@ -8,6 +8,8 @@ from pathlib import Path
 from unittest import mock
 from zoneinfo import ZoneInfo
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import common
 import digest
@@ -15,6 +17,7 @@ import feeds
 import jobs
 import run
 import send_email
+import transcribe
 
 LINES = ["Welcome to the show.", "This show is brought to you by Acme Socks.", "Nvidia had a great year.",
          "I would buy Nvidia for next year.", "Kodak fell again.", "Goodbye everyone."]
@@ -103,6 +106,17 @@ class Window(unittest.TestCase):
         self.assertEqual(first, late)
         self.assertEqual(first[1], second[0])
         self.assertEqual(first, feeds.window("2026-12-18"))
+
+
+class Pieces(unittest.TestCase):
+    def test_cut_in_the_quiet_part_and_cover_everything(self):
+        rate = transcribe.RATE
+        audio = np.ones(700 * rate, dtype=np.float32)
+        audio[290 * rate:291 * rate] = 0  # a pause
+        edges = transcribe.cuts(audio)
+        self.assertTrue(290 * rate < edges[1] < 291 * rate)
+        self.assertEqual((edges[0], edges[-1]), (0, len(audio)))
+        self.assertTrue(all(b - a <= (transcribe.PIECE + transcribe.SEARCH) * rate for a, b in zip(edges, edges[1:])))
 
 
 class Email(unittest.TestCase):

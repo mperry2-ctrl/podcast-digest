@@ -7,7 +7,7 @@ import numpy as np
 from common import CONFIG, DATA, read, write
 from feeds import get
 
-RATE, PIECE, SEARCH = 16000, 600, 20  # samples a second; seconds per piece; seconds searched for a quiet cut
+RATE, PIECE, SEARCH = 16000, 300, 20  # samples a second; seconds per piece; seconds searched for a quiet cut
 _model = None
 
 
