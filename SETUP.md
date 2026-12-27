@@ -57,8 +57,8 @@ USERNAME/podcast-digest
 1. **Name:** `Podcast digest`
 2. **Network access:** choose **Full**. (For Claude: explain the choice in a sentence or two, and recommend Full.)
    - **Full (recommended):** the job can open any website, so adding podcasts later just works. The downside is that if something ever
-     tricked or broke the job, nothing would limit which sites it could contact. The risk is low here: it has no access to their computer,
-     email or other accounts, and the helpers that read the podcasts can only read and write files.
+     tricked or broke the job, nothing would limit which sites it could contact. The risk is low here: the only account it can reach
+     is GitHub, for the projects they allowed in Step 2, it cannot see their computer or email, and the helpers that read the podcasts can only read and write files.
    - **Limited:** the job can only reach sites on a list. It is safer, but a new podcast may not work until its sites are added. If they
      prefer this, use the list under "Limited network access" near the end of this guide.
 3. **Environment variables:** leave empty.
