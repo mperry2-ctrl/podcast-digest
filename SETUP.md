@@ -26,18 +26,37 @@ private details. (If they are `mperry2-ctrl`, they already own the original: ski
 Open https://claude.ai/code and sign in. If it asks to connect GitHub, follow the prompts. When GitHub asks which projects Claude may
 use, they can choose only `podcast-digest`. Claude needs that to save changes to their copy.
 
-## Step 3. Start a new scheduled task
-Open https://claude.ai/code/routines and create a new task.
-- Name: `Podcast digest`
-- Repository: `USERNAME/podcast-digest` (their own copy)
-- Prompt: `Read DAILY.md in this repository and follow it exactly.` (This never needs to change.)
-- Schedule: every day at 7:07 a.m. (The digest covers the 24 hours up to 7 a.m. Central time.)
-- Connectors: remove all of them. This job does not need any.
+## Step 3. Create the daily task
+For Claude: go through these one at a time, in this order, which matches the form from top to bottom. Give the exact text to paste
+for each one, with their real GitHub username filled in.
 
-## Step 4. Give it a cloud environment
-In the task's environment picker, add a new environment called `Podcast digest`.
+**3a. Open the form.** Go to https://claude.ai/code/routines, click **New**, then click **Set up manually**.
 
-Network access: `Limited`, with "Allow package managers" left on. Paste these under Allowed domains:
+**3b. Name.** Paste:
+
+```
+Podcast digest
+```
+
+**3c. Instructions.** Paste this. It never needs to change:
+
+```
+Read DAILY.md in this repository and follow it exactly.
+```
+
+**3d. Trigger.** Choose a schedule: every day at **7:07 AM**. (Each digest covers the 24 hours up to 7 a.m. Central time.)
+
+**3e. Repository.** Choose their own copy:
+
+```
+USERNAME/podcast-digest
+```
+
+**3f. Cloud environment.** Open the environment picker and add a new one. In the window that opens, fill in:
+
+1. **Name:** `Podcast digest`
+2. **Network access:** choose **Limited**, and leave **Allow package managers** ticked.
+3. **Allowed domains:** paste all of this:
 
 ```
 *.megaphone.fm
@@ -55,16 +74,21 @@ huggingface.co
 *.hf.co
 ```
 
-Setup script:
+4. **Environment variables:** leave empty.
+5. **Setup script:** paste both lines:
 
 ```
 pip install --break-system-packages faster-whisper==1.2.1 ctranslate2==4.9.5 miniaudio==1.73 || true
 python3 -c "from faster_whisper import download_model; download_model('small.en')" || true
 ```
 
-Leave environment variables empty. Save the environment, then save the task.
+Save it, and check that the task now shows `Podcast digest` as its environment, not `Default`.
 
-## Step 5. Try it
+**3g. Connectors.** If any are listed, remove them all. This job does not need them.
+
+**3h. Create.** Click the button that creates the task. `Podcast digest` should now be in the list, set to run daily.
+
+## Step 4. Try it
 Test on a day that is sure to have episodes, because weekends and holidays may have none:
 1. Open https://claude.ai/code and start a new session with the repository `USERNAME/podcast-digest` and the `Podcast digest`
    environment.
