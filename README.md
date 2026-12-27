@@ -11,7 +11,10 @@ It runs as a scheduled task in Claude's cloud. Nothing is installed on your comp
 
 How it works: `run.py prepare` reads the public podcast feeds and transcribes new episodes with Whisper, a free speech-to-text model.
 Claude agents that can only read and write files then mark the ads, sum up each episode and list the companies. `run.py`
-checks every answer and compares tickers with the official US stock list. `DAILY.md` has the full steps, and `config.json` the settings.
+checks every answer and compares tickers with the official US stock list.
+
+**To change it,** open your own copy in Claude Code and say what you want. The daily task always runs `DAILY.md` from the `main` branch of your
+copy, so its prompt never changes. `CLAUDE.md` tells Claude where everything is.
 
 Tests: `python -m unittest discover tests`
 

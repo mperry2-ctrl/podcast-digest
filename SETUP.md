@@ -14,20 +14,27 @@ what was said about stocks. It runs in Claude's cloud, so their computer can be 
 They need: a paid Claude plan (Pro is enough), a free GitHub account, and a web browser. A computer is easier than a phone.
 There is nothing else to pay for, but each run uses part of their Claude plan's normal limits.
 
-## Step 1. Connect GitHub
-Open https://claude.ai/code and sign in. If it asks to connect GitHub, follow the prompts. They can create a free account
-at https://github.com/signup first. Claude only needs to read this public project, so they do not have to give it access
-to any private projects.
+## Step 1. Get their own copy
+They get their own copy of the project, so they can change anything later just by asking Claude.
+1. Sign in at https://github.com, or create a free account at https://github.com/signup.
+2. Open https://github.com/mperry2-ctrl/podcast-digest/fork and press **Create fork**.
 
-## Step 2. Start a new scheduled task
+Ask for their GitHub username. Their copy is `USERNAME/podcast-digest`: use that name in every step below. It is public, so it must never hold
+private details. (If they are `mperry2-ctrl`, they already own the original: skip the fork and use it directly.)
+
+## Step 2. Connect GitHub to Claude
+Open https://claude.ai/code and sign in. If it asks to connect GitHub, follow the prompts. When GitHub asks which projects Claude may
+use, they can choose only `podcast-digest`. Claude needs that to save changes to their copy.
+
+## Step 3. Start a new scheduled task
 Open https://claude.ai/code/routines and create a new task.
 - Name: `Podcast digest`
-- Repository: `mperry2-ctrl/podcast-digest`
-- Prompt: `Read DAILY.md in this repository and follow it exactly.`
+- Repository: `USERNAME/podcast-digest` (their own copy)
+- Prompt: `Read DAILY.md in this repository and follow it exactly.` (This never needs to change.)
 - Schedule: every day at 7:07 a.m. (The digest covers the 24 hours up to 7 a.m. Central time.)
 - Connectors: remove all of them. This job does not need any.
 
-## Step 3. Give it a cloud environment
+## Step 4. Give it a cloud environment
 In the task's environment picker, add a new environment called `Podcast digest`.
 
 Network access: `Limited`, with "Allow package managers" left on. Paste these under Allowed domains:
@@ -57,9 +64,9 @@ python3 -c "from faster_whisper import download_model; download_model('small.en'
 
 Leave environment variables empty. Save the environment, then save the task.
 
-## Step 4. Try it
+## Step 5. Try it
 Test on a day that is sure to have episodes, because weekends and holidays may have none:
-1. Open https://claude.ai/code and start a new session with the repository `mperry2-ctrl/podcast-digest` and the `Podcast digest`
+1. Open https://claude.ai/code and start a new session with the repository `USERNAME/podcast-digest` and the `Podcast digest`
    environment.
 2. Send: `Read DAILY.md in this repository and follow it exactly, but make the digest for 2026-12-18.`
 
@@ -68,9 +75,7 @@ covering four episodes. After that the scheduled task does the same thing every 
 episodes it just says so.
 
 ## If something goes wrong
-- **The project is not in the repository list:** GitHub is not connected yet, so go back to Step 1. If the list only shows their
-  own projects, try pasting `https://github.com/mperry2-ctrl/podcast-digest`. If that fails too, press **Fork** on the project's
-  GitHub page and choose the fork.
+- **The project is not in the repository list:** GitHub is not connected, or Claude was not given access to the copy. Go back to Step 2.
 - **A site is blocked (403 or a name-lookup error):** add that site to Allowed domains, save, and start a new session.
 - **Whisper is missing or will not install:** check that the setup script was pasted in full and that "Allow package managers" is on.
 - **It stops part-way:** reply `Carry on from where you stopped, following DAILY.md.` Finished work is kept within a session.
@@ -86,6 +91,11 @@ The digest is always in the run on claude.ai/code, so this can wait.
 3. In the same environment, add these environment variables: `DIGEST_TO=their@address.com` and `EMAIL_METHOD=resend`.
 
 ## Changing things later
-The shows, colours, time zone and hour are in `config.json`. To change them, they need their own copy: press **Fork** on this project's GitHub
-page, edit the file there, and choose the fork as the task's repository. A fork also means that later changes
-to this project only reach them if they choose to update.
+The scheduled task stays as it is. It always reads the latest version of their copy, so they change the copy:
+1. Open https://claude.ai/code and start a session with `USERNAME/podcast-digest` and the `Podcast digest` environment.
+2. Say what they want in plain words, such as "add another podcast", "make the bullets shorter" or "use a dark background".
+
+Claude makes the change, can show a sample, and saves it to their copy when they are happy. If it opens a pull request instead, they press
+**Merge** on GitHub. The next morning's run uses it. A different run time also needs a new schedule on the task itself.
+
+Changes to the original project do not reach their copy unless they press **Sync fork** on its GitHub page.

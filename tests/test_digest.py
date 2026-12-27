@@ -97,6 +97,18 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(any("not one of the choices" in t.get("fix_from_last_try", "") for t in todo))
 
 
+class Settings(unittest.TestCase):
+    def test_config_is_usable(self):
+        ZoneInfo(common.CONFIG["timezone"])
+        self.assertIn(common.CONFIG["run_hour"], range(24))
+        self.assertIn(common.CONFIG["email"]["method"], ("none", "resend", "gmail"))
+        self.assertEqual(common.CONFIG["email"]["to"], "", "keep the address out of this file: use DIGEST_TO")
+        for key, show in common.CONFIG["shows"].items():
+            self.assertRegex(key, r"^[a-z0-9]+$")
+            self.assertTrue(show["name"] and show["feed"].startswith("https://"))
+            self.assertRegex(show["color"], r"^#[0-9a-fA-F]{6}$")
+
+
 class Window(unittest.TestCase):
     def test_days_join_up_with_no_gap_or_repeat(self):
         zone = ZoneInfo("America/Chicago")

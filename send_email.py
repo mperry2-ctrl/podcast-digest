@@ -22,7 +22,7 @@ def send(subject, text, html):
     if method == "none":
         return "Email is off"
     if not to:
-        raise ValueError("no address: set DIGEST_TO in the environment, or email.to in config.json")
+        raise ValueError("no address: set DIGEST_TO in the environment")
     if method == "resend":
         headers = {"Content-Type": "application/json", "User-Agent": "podcast-digest"}
         if os.environ.get("RESEND_API_KEY"):
